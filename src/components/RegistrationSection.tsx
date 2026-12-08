@@ -27,11 +27,11 @@ export const RegistrationSection: React.FC = () => {
   return (
     <section
       id="registration"
-      className="scroll-mt-20 relative py-20 sm:py-28 bg-[#080A0D] border-t border-white/10 overflow-hidden"
+      className="scroll-mt-20 horizon-divider relative py-16 sm:py-20 lg:py-24 bg-[#080A0D] overflow-hidden"
     >
       <div className="absolute inset-0 bg-tactical-grid opacity-25 pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
         <SectionHeader
           label="05 / RECRUITMENT PROTOCOL"
           heading={'GOTHAM IS CALLING.\nWILL YOU ANSWER?'}

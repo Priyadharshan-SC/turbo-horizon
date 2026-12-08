@@ -59,16 +59,16 @@ export const PrizeSection: React.FC = () => {
     <section
       id="rewards"
       ref={sectionRef}
-      className="scroll-mt-20 relative py-20 sm:py-28 bg-[#10151B] border-t border-white/10 overflow-hidden"
+      className="scroll-mt-20 horizon-divider relative py-16 sm:py-20 lg:py-24 bg-[#10151B] overflow-hidden"
     >
       {/* Subtle Spotlight behind First Place */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.12),transparent_68%)] pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[480px] bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.16),transparent_68%)] pointer-events-none"
         aria-hidden="true"
       />
       <div className="absolute inset-0 bg-tactical-grid opacity-25 pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
         <SectionHeader
           label="04 / THE REWARD SYSTEM"
           heading={'ONLY THE BEST\nMAKE THE CUT.'}
@@ -78,7 +78,7 @@ export const PrizeSection: React.FC = () => {
         />
 
         {/* Podium-Style Cinematic Prize Presentation */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-end w-full">
           {/* FIRST PLACE — Visually Dominant */}
           <motion.article
             initial={reducedMotion ? undefined : { opacity: 0, y: 24 }}
@@ -188,7 +188,7 @@ export const PrizeSection: React.FC = () => {
           whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="mt-8 max-w-5xl mx-auto bg-[#080A0D] border border-white/[0.12] px-6 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="mt-8 w-full bg-[#080A0D] border border-[#F5C518]/30 px-6 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 amber-edge-glow"
         >
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 bg-[#F5C518]" aria-hidden="true" />

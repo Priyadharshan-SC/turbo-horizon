@@ -22,27 +22,28 @@ export const FinalCTA: React.FC = () => {
   };
 
   return (
-    <section className="relative py-28 sm:py-36 bg-[#080A0D] border-t border-white/10 overflow-hidden">
-      {/* Dark Skyline Atmospheric Layer */}
+    <section className="horizon-divider relative py-24 sm:py-32 lg:py-36 bg-[#080A0D] overflow-hidden">
+      {/* Visible Nocturnal Gotham Skyline Layer */}
       <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
         <img
           src={eventConfig.hero.backgroundImage}
           alt=""
           loading="lazy"
-          className="w-full h-full object-cover object-bottom opacity-35 scale-x-[-1]"
+          className="w-full h-full object-cover object-bottom opacity-80 brightness-[1.28] contrast-[1.12] scale-x-[-1]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080A0D] via-[#080A0D]/75 to-[#080A0D]" />
-        {/* Strong Central Yellow Searchlight Beam */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080A0D] via-[#080A0D]/45 to-[#080A0D]/85" />
+        {/* Luminous Central Yellow-White Searchlight Cone */}
         <div
-          className="absolute inset-x-0 bottom-0 h-full mx-auto w-[460px] max-w-full"
+          className="absolute inset-x-0 bottom-0 h-full mx-auto w-[580px] max-w-full"
           style={{
             background:
-              'conic-gradient(from 168deg at 50% 105%, transparent 0deg, rgba(245, 197, 24, 0.17) 10deg, rgba(245, 197, 24, 0.06) 20deg, transparent 30deg)',
+              'conic-gradient(from 166deg at 50% 106%, transparent 0deg, rgba(255, 246, 200, 0.22) 10deg, rgba(245, 197, 24, 0.1) 20deg, transparent 32deg)',
             filter: 'blur(12px)',
+            mixBlendMode: 'screen',
           }}
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.08),transparent_65%)]" />
-        <div className="absolute inset-0 bg-tactical-grid opacity-30" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.12),transparent_64%)]" />
+        <div className="absolute inset-0 bg-tactical-grid opacity-20" />
       </div>
 
       <motion.div
@@ -50,24 +51,24 @@ export const FinalCTA: React.FC = () => {
         whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+        className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 text-center"
       >
-        <div className="inline-flex items-center gap-3 mb-6">
-          <span className="h-px w-8 bg-[#F5C518]" aria-hidden="true" />
+        <div className="inline-flex items-center gap-3 mb-6 px-3.5 py-1.5 bg-[#080A0D]/70 border border-[#F5C518]/35 backdrop-blur-sm">
+          <span className="h-px w-6 bg-[#F5C518]" aria-hidden="true" />
           <span className="font-mono-tech text-xs tracking-[0.26em] text-[#F5C518] uppercase">
             FINAL SIGNAL // {eventConfig.protocolName}
           </span>
-          <span className="h-px w-8 bg-[#F5C518]" aria-hidden="true" />
+          <span className="h-px w-6 bg-[#F5C518]" aria-hidden="true" />
         </div>
 
-        <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-[0.04em] uppercase text-[#F5F5F5] leading-[0.95]">
+        <h2 className="font-display text-4xl sm:text-6xl md:text-7xl xl:text-8xl font-bold tracking-[0.04em] uppercase text-[#F5F5F5] leading-[0.94] hero-text-shadow">
           <span className="block">{eventConfig.finalCta.headingLine1}</span>
           <span className="block text-[#F5C518] mt-1">
             {eventConfig.finalCta.headingLine2}
           </span>
         </h2>
 
-        <p className="mt-6 text-base sm:text-xl text-[#A5ADB8] max-w-2xl mx-auto leading-relaxed">
+        <p className="mt-6 text-base sm:text-xl text-[#D0D6DF] max-w-2xl mx-auto leading-relaxed hero-text-shadow">
           {eventConfig.finalCta.supportingText}
         </p>
 
@@ -75,14 +76,14 @@ export const FinalCTA: React.FC = () => {
           <button
             type="button"
             onClick={handleJoinClick}
-            className="inline-flex items-center justify-center gap-3 px-8 py-[1.125rem] bg-[#F5C518] hover:bg-[#D8A900] text-[#080A0D] font-mono-tech text-xs sm:text-sm font-bold tracking-[0.18em] uppercase transition-all btn-sweep shadow-[0_0_36px_rgba(245,197,24,0.28)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080A0D]"
+            className="inline-flex items-center justify-center gap-3 px-9 py-[1.125rem] bg-[#F5C518] hover:bg-[#FFE047] text-[#080A0D] font-mono-tech text-xs sm:text-sm font-bold tracking-[0.18em] uppercase transition-all btn-sweep shadow-[0_0_38px_rgba(245,197,24,0.38)] hover:shadow-[0_0_52px_rgba(245,197,24,0.58)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080A0D]"
           >
             <span>{eventConfig.finalCta.ctaLabel}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="mt-8 font-mono-tech text-[11px] sm:text-xs tracking-[0.26em] text-[#68727E] uppercase">
+        <p className="mt-8 font-mono-tech text-[11px] sm:text-xs tracking-[0.26em] text-[#A5ADB8] uppercase">
           {eventConfig.finalCta.secondaryText}
         </p>
       </motion.div>

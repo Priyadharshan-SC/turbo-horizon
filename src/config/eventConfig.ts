@@ -13,6 +13,7 @@ export interface MissionMetric {
 export interface TrackItem {
   id: string;
   code: string;
+  domain: 'AI & DATA' | 'HARDWARE & VISION' | 'SYSTEMS & SECURITY';
   title: string;
   subtitle: string;
   description: string;
@@ -20,6 +21,8 @@ export interface TrackItem {
   image: string;
   imageAlt: string;
   accentSpec: string;
+  capabilities: string[];
+  missionScope: string;
 }
 
 export interface TimelinePhaseItem {
@@ -68,10 +71,12 @@ export const eventConfig = {
   hostShort: 'KPRIET',
 
   // Configurable Event Schedule & Links
-  // Organizers: confirm exact event year and update registrationUrl once active.
+  // Organizers: confirm exact event year, ISO start time (e.g. '2027-01-07T09:00:00+05:30'),
+  // and update registrationUrl once active.
   eventYear: 2027,
   eventDateLabel: 'January 7',
   eventDateNote: 'Year to be confirmed with the organizers',
+  eventStartIso: null as string | null,
   durationHours: 6,
   durationLabel: '06 HOURS',
 
@@ -179,6 +184,7 @@ export const eventConfig = {
     {
       id: 'generative-ai',
       code: 'DIV // 01',
+      domain: 'AI & DATA',
       title: 'GENERATIVE AI',
       subtitle: 'SYNTHESIS & REASONING CORE',
       description:
@@ -188,10 +194,18 @@ export const eventConfig = {
       imageAlt:
         'Glowing golden-amber artificial intelligence neural intelligence core in a dark obsidian chamber',
       accentSpec: 'CORE-01',
+      capabilities: [
+        'Autonomous multi-step reasoning & workflow agents',
+        'Domain-grounded RAG & real-time knowledge synthesis',
+        'Multimodal interfaces bridging text, code & voice',
+      ],
+      missionScope:
+        'Engineer responsive intelligence tools that accelerate decision-making and creativity.',
     },
     {
       id: 'machine-deep-learning',
       code: 'DIV // 02',
+      domain: 'AI & DATA',
       title: 'MACHINE & DEEP LEARNING',
       subtitle: 'PREDICTIVE NEURAL TOPOLOGY',
       description:
@@ -201,10 +215,18 @@ export const eventConfig = {
       imageAlt:
         'Multi-layered neural network architecture with dark crystalline nodes and golden data streams',
       accentSpec: 'CORE-02',
+      capabilities: [
+        'Time-series forecasting & anomaly detection models',
+        'Structured predictive pipelines & feature engineering',
+        'Lightweight edge-optimized neural model inference',
+      ],
+      missionScope:
+        'Transform raw real-world telemetry into verifiable, actionable predictions.',
     },
     {
       id: 'computer-vision',
       code: 'DIV // 03',
+      domain: 'HARDWARE & VISION',
       title: 'COMPUTER VISION',
       subtitle: 'OPTICAL SPATIAL PERCEPTION',
       description:
@@ -214,10 +236,18 @@ export const eventConfig = {
       imageAlt:
         'Tactical computer vision optical depth scanner highlighting urban structural geometry with golden bounding lines',
       accentSpec: 'CORE-03',
+      capabilities: [
+        'Real-time object detection, tracking & pose estimation',
+        'Optical inspection, OCR & spatial defect recognition',
+        'Scene understanding for safety & navigation systems',
+      ],
+      missionScope:
+        'Equip software and edge devices with fast, accurate visual awareness.',
     },
     {
       id: 'internet-of-things',
       code: 'DIV // 04',
+      domain: 'HARDWARE & VISION',
       title: 'INTERNET OF THINGS',
       subtitle: 'CONNECTED EDGE TELEMETRY',
       description:
@@ -227,10 +257,18 @@ export const eventConfig = {
       imageAlt:
         'Close-up of dark precision circuit board with illuminated golden traces and connected IoT sensor nodes',
       accentSpec: 'CORE-04',
+      capabilities: [
+        'Sensor-to-cloud telemetry & live monitoring dashboards',
+        'Microcontroller actuation & low-power mesh networks',
+        'Physical-digital twins for campus, health & energy ops',
+      ],
+      missionScope:
+        'Bridge real hardware sensors with software intelligence in live field prototypes.',
     },
     {
       id: 'smart-automation',
       code: 'DIV // 05',
+      domain: 'SYSTEMS & SECURITY',
       title: 'SMART AUTOMATION',
       subtitle: 'KINETIC WORKFLOW ORCHESTRATION',
       description:
@@ -240,10 +278,18 @@ export const eventConfig = {
       imageAlt:
         'Matte-black precision robotic automation arm aligned by golden optical targeting lasers',
       accentSpec: 'CORE-05',
+      capabilities: [
+        'End-to-end process orchestration & robotic triggers',
+        'Adaptive scheduling, dispatch & operational routing',
+        'Autonomous monitoring with zero-manual bottlenecks',
+      ],
+      missionScope:
+        'Replace manual friction with reliable, closed-loop automated execution.',
     },
     {
       id: 'cyber-security',
       code: 'DIV // 06',
+      domain: 'SYSTEMS & SECURITY',
       title: 'CYBER SECURITY',
       subtitle: 'RESILIENT DEFENSE PERIMETER',
       description:
@@ -253,6 +299,13 @@ export const eventConfig = {
       imageAlt:
         'Geometric dark obsidian cryptographic shield with golden encryption lattice lines',
       accentSpec: 'CORE-06',
+      capabilities: [
+        'Real-time threat detection & network anomaly defense',
+        'Vulnerability analysis, phishing & intrusion prevention',
+        'Zero-trust access control & encrypted data pipelines',
+      ],
+      missionScope:
+        'Harden critical digital systems against emerging cyber threats.',
     },
   ] as TrackItem[],
 

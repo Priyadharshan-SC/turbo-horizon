@@ -13,13 +13,12 @@ export const MissionBriefing: React.FC = () => {
   return (
     <section
       id="overview"
-      className="scroll-mt-20 relative py-20 sm:py-28 bg-[#080A0D] border-t border-white/10 overflow-hidden"
+      className="scroll-mt-20 horizon-divider relative py-16 sm:py-20 lg:py-24 bg-[#080A0D] overflow-hidden"
     >
       {/* Subtle Background Grid */}
-      <div className="absolute inset-0 bg-tactical-grid opacity-30 pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-[#F5C518]/40 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-tactical-grid opacity-25 pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-6">
             <SectionHeader
@@ -66,7 +65,7 @@ export const MissionBriefing: React.FC = () => {
                   delay: index * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group tactical-corners relative bg-[#141A22] hover:bg-[#1A222C] border border-white/10 hover:border-[#F5C518]/50 p-6 transition-all duration-300"
+                className="group tactical-corners amber-edge-glow relative bg-[#141A22] hover:bg-[#1A222C] border border-white/10 hover:border-[#F5C518]/65 hover:-translate-y-1 p-6 transition-all duration-300"
               >
                 <div className="flex items-center justify-between mb-6">
                   <span className="font-mono-tech text-[11px] tracking-[0.22em] text-[#68727E] group-hover:text-[#F5C518] transition-colors">

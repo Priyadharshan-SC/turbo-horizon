@@ -25,13 +25,16 @@ src/
 │   └── usePrefersReducedMotion.ts
 ├── components/
 │   ├── BrandInsignia.tsx        # Original geometric emblem
+│   ├── GlobalSpotlight.tsx      # GPU-accelerated smooth cursor searchlight
+│   ├── ScrollProgress.tsx       # Top viewport scroll progress indicator
+│   ├── MissionCountdown.tsx     # Configurable live 6-hour countdown clock
 │   ├── SectionHeader.tsx
-│   ├── Navbar.tsx
+│   ├── Navbar.tsx               # Active-section highlighting & mobile drawer
 │   ├── HeroSection.tsx
 │   ├── MissionBriefing.tsx
 │   ├── TrackVisual.tsx
-│   ├── TrackCard.tsx
-│   ├── TracksSection.tsx
+│   ├── TrackCard.tsx            # Interactive spotlight & inspectable specs
+│   ├── TracksSection.tsx        # Filterable six technology divisions
 │   ├── TimelineSection.tsx
 │   ├── PrizeSection.tsx
 │   ├── RegistrationSection.tsx
@@ -73,6 +76,7 @@ src/
 All event metadata is centralized in `src/config/eventConfig.ts` so organizers can update details without touching UI components:
 
 - `registrationUrl`: Set to `null` while pending (displays `REGISTRATION LINK WILL BE ANNOUNCED BY THE ORGANIZERS.` and disables submission). Replace with the verified registration URL when ready.
+- `eventStartIso`: Set to `null` while pending (shows `06:00:00` standby clock with an interactive simulation toggle). Set an ISO 8601 timestamp (e.g., `'2027-01-07T09:00:00+05:30'`) to activate live pre-launch and 6-hour sprint countdowns.
 - `eventYear` / `eventDateLabel` / `eventDateNote`: Update once the exact event year is finalized.
 - `socialLinks`: Empty by default; add verified organizer URLs to render social links in the footer.
 

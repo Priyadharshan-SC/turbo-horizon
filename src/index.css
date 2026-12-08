@@ -104,6 +104,43 @@
   border-right: 1.5px solid rgba(245, 197, 24, 0.55);
 }
 
+/* Edge-to-edge cinematic yellow horizon divider */
+.horizon-divider {
+  position: relative;
+}
+
+.horizon-divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 197, 24, 0.45) 20%,
+    rgba(255, 245, 200, 0.7) 50%,
+    rgba(245, 197, 24, 0.45) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Subtle amber border halo on elevated cards */
+.amber-edge-glow {
+  box-shadow:
+    inset 0 1px 0 rgba(245, 197, 24, 0.14),
+    0 16px 44px rgba(0, 0, 0, 0.52);
+}
+
+.hero-text-shadow {
+  text-shadow:
+    0 4px 28px rgba(0, 0, 0, 0.92),
+    0 1px 8px rgba(0, 0, 0, 0.85);
+}
+
 .scanline-overlay {
   background: repeating-linear-gradient(
     to bottom,
