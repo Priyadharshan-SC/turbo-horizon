@@ -1,12 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
+  ArrowRight,
   Award,
   Check,
   Coffee,
-  ExternalLink,
-  Info,
-  Lock,
+  QrCode,
   ShieldCheck,
   Users,
   Utensils,
@@ -18,11 +17,14 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const perkIcons = [Utensils, Coffee, Award];
 
-export const RegistrationSection: React.FC = () => {
+interface RegistrationSectionProps {
+  onOpenRegistration: () => void;
+}
+
+export const RegistrationSection: React.FC<RegistrationSectionProps> = ({
+  onOpenRegistration,
+}) => {
   const reducedMotion = usePrefersReducedMotion();
-  const hasValidRegistrationUrl = Boolean(
-    eventConfig.registrationUrl && eventConfig.registrationUrl.trim().length > 0
-  );
 
   return (
     <section
@@ -50,7 +52,7 @@ export const RegistrationSection: React.FC = () => {
           >
             {/* Key Metric Row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="bg-[#141A22] border border-white/10 p-6 tactical-corners">
+              <div className="bg-[#141A22] border border-white/10 p-6 tactical-corners amber-edge-glow">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono-tech text-[11px] tracking-[0.2em] text-[#F5C518] uppercase">
                     REGISTRATION FEE
@@ -65,7 +67,7 @@ export const RegistrationSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-[#141A22] border border-white/10 p-6 tactical-corners">
+              <div className="bg-[#141A22] border border-white/10 p-6 tactical-corners amber-edge-glow">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono-tech text-[11px] tracking-[0.2em] text-[#F5C518] uppercase">
                     TEAM CONFIGURATION
@@ -82,7 +84,7 @@ export const RegistrationSection: React.FC = () => {
             </div>
 
             {/* Important Registration Rules */}
-            <div className="bg-[#141A22] border border-white/10 p-6 sm:p-8 flex-1">
+            <div className="bg-[#141A22] border border-white/10 p-6 sm:p-8 flex-1 amber-edge-glow">
               <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-white/10">
                 <ShieldCheck className="w-4 h-4 text-[#F5C518]" aria-hidden="true" />
                 <h3 className="font-mono-tech text-xs tracking-[0.2em] text-[#F5C518] uppercase">
@@ -112,7 +114,7 @@ export const RegistrationSection: React.FC = () => {
             whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="lg:col-span-5 flex flex-col justify-between bg-[#10151B] border border-white/[0.12] p-6 sm:p-8"
+            className="lg:col-span-5 flex flex-col justify-between bg-[#10151B] border border-white/[0.12] p-6 sm:p-8 amber-edge-glow"
           >
             <div>
               <div className="font-mono-tech text-xs tracking-[0.2em] text-[#F5C518] uppercase pb-4 mb-5 border-b border-white/10">
@@ -139,50 +141,27 @@ export const RegistrationSection: React.FC = () => {
               </ul>
             </div>
 
-            {/* Honest Registration Action Block */}
-            <div className="mt-8 pt-6 border-t border-white/10">
-              {hasValidRegistrationUrl ? (
-                <a
-                  href={eventConfig.registrationUrl!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-3 px-6 py-4 bg-[#F5C518] hover:bg-[#D8A900] text-[#080A0D] font-mono-tech text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-colors btn-sweep focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5]"
-                >
-                  <span>{eventConfig.registration.ctaLabel}</span>
-                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                </a>
-              ) : (
-                <div className="space-y-3">
-                  <div
-                    role="status"
-                    className="flex items-start gap-3 bg-[#141A22] border border-[#F5C518]/45 px-4 py-3.5"
-                  >
-                    <Info
-                      className="w-4 h-4 text-[#F5C518] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <span className="block font-mono-tech text-[10px] tracking-[0.2em] text-[#F5C518] uppercase">
-                        ENLISTMENT STATUS // PENDING LINK
-                      </span>
-                      <p className="mt-1 font-mono-tech text-xs tracking-[0.1em] text-[#F5F5F5] leading-relaxed">
-                        {eventConfig.registrationPendingMessage}
-                      </p>
-                    </div>
-                  </div>
+            {/* Active Operative Registration Modal Trigger */}
+            <div className="mt-8 pt-6 border-t border-white/10 space-y-3">
+              <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.18em] text-[#A5ADB8]">
+                <span className="inline-flex items-center gap-2 text-[#55C58B]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#55C58B]" aria-hidden="true" />
+                  REGISTRATION OPEN
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[#F5C518]">
+                  <QrCode className="w-3.5 h-3.5" aria-hidden="true" />
+                  QR & DIRECT LINK
+                </span>
+              </div>
 
-                  <button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    title={eventConfig.registrationPendingMessage}
-                    className="w-full inline-flex items-center justify-center gap-3 px-6 py-4 bg-[#1A222C] border border-white/15 text-[#A5ADB8] font-mono-tech text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase cursor-not-allowed opacity-85"
-                  >
-                    <Lock className="w-4 h-4 text-[#F5C518]/75" aria-hidden="true" />
-                    <span>{eventConfig.registration.ctaLabel}</span>
-                  </button>
-                </div>
-              )}
+              <button
+                type="button"
+                onClick={onOpenRegistration}
+                className="w-full inline-flex items-center justify-center gap-3 px-6 py-4 bg-[#F5C518] hover:bg-[#FFE047] text-[#080A0D] font-mono-tech text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-all btn-sweep shadow-[0_0_28px_rgba(245,197,24,0.28)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5]"
+              >
+                <span>{eventConfig.registration.ctaLabel}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
             </div>
           </motion.div>
         </div>

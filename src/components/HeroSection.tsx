@@ -23,7 +23,13 @@ interface DustParticle {
   opacity: number;
 }
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onOpenRegistration: () => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onOpenRegistration,
+}) => {
   const containerRef = useRef<HTMLElement | null>(null);
   const skylineLayerRef = useRef<HTMLDivElement | null>(null);
   const fogLayerRef = useRef<HTMLDivElement | null>(null);
@@ -235,7 +241,7 @@ export const HeroSection: React.FC = () => {
         </div>
 
         {/* Selective directional readability gradient — keeps skyline brightly visible */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080A0D]/82 via-[#080A0D]/32 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080A0D]/80 via-[#080A0D]/30 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#080A0D] via-transparent to-[#080A0D]/55" />
 
         {/* Layered atmospheric skyline fog */}
@@ -381,7 +387,7 @@ export const HeroSection: React.FC = () => {
             >
               <button
                 type="button"
-                onClick={() => scrollToTarget('#registration')}
+                onClick={onOpenRegistration}
                 className="inline-flex items-center justify-center gap-3 px-7 py-3.5 sm:py-4 bg-[#F5C518] hover:bg-[#FFE047] text-[#080A0D] font-mono-tech text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-all btn-sweep shadow-[0_0_32px_rgba(245,197,24,0.38)] hover:shadow-[0_0_42px_rgba(245,197,24,0.6)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080A0D]"
               >
                 <span>{eventConfig.hero.primaryCta}</span>

@@ -16,6 +16,7 @@ Official event website for **TURBO HORIZON 1.0**, a six-hour student innovation 
 public/
 ├── assets/
 │   ├── hero-skyline.jpg         # Hero & CTA nocturnal skyline backdrop
+│   ├── registration-qr.png      # Scannable QR code for registration link
 │   └── track-iot-bg.jpg         # IoT division macro circuit backdrop
 └── favicon.svg                  # Original Turbo Horizon insignia favicon
 src/
@@ -30,6 +31,8 @@ src/
 │   ├── MissionCountdown.tsx     # Configurable live 6-hour countdown clock
 │   ├── SectionHeader.tsx
 │   ├── Navbar.tsx               # Active-section highlighting & mobile drawer
+│   ├── RegistrationModal.tsx    # Gotham QR & direct link registration modal
+│   ├── StatementModal.tsx       # Hardware/Software statement preview countdown
 │   ├── HeroSection.tsx
 │   ├── MissionBriefing.tsx
 │   ├── TrackVisual.tsx
@@ -75,9 +78,10 @@ src/
 
 All event metadata is centralized in `src/config/eventConfig.ts` so organizers can update details without touching UI components:
 
-- `registrationUrl`: Set to `null` while pending (displays `REGISTRATION LINK WILL BE ANNOUNCED BY THE ORGANIZERS.` and disables submission). Replace with the verified registration URL when ready.
-- `eventStartIso`: Set to `null` while pending (shows `06:00:00` standby clock with an interactive simulation toggle). Set an ISO 8601 timestamp (e.g., `'2027-01-07T09:00:00+05:30'`) to activate live pre-launch and 6-hour sprint countdowns.
-- `eventYear` / `eventDateLabel` / `eventDateNote`: Update once the exact event year is finalized.
+- `registrationUrl`: Official registration link (`https://forms.gle/QuuzfRWD3ozsdpG76`), opened via the `REGISTER VIA LINK` button inside `RegistrationModal`.
+- `registrationQrImage`: Configured to `'/assets/registration-qr.png'` (generated via Python `qrcode` from `registrationUrl`). Set to `null` if you need to display the placeholder state instead.
+- `eventStartIso`: Set to `null` (counts down live to January 7 of `eventYear`). Set an ISO 8601 timestamp (e.g., `'2027-01-07T09:00:00+05:30'`) to lock onto the exact launch hour and 6-hour sprint countdown.
+- `eventYear` / `eventDateLabel`: Configured to `2027` and `January 7` (used across countdowns and statement release targets).
 - `socialLinks`: Empty by default; add verified organizer URLs to render social links in the footer.
 
 ## Licensing & Attribution

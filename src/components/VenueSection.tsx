@@ -29,7 +29,7 @@ export const VenueSection: React.FC = () => {
     },
     {
       label: 'DATE',
-      value: `${eventConfig.eventDateLabel} (${eventConfig.eventDateNote})`,
+      value: `${eventConfig.eventDateLabel}, ${eventConfig.eventYear}`,
       icon: Calendar,
     },
     {
@@ -245,8 +245,8 @@ export const VenueSection: React.FC = () => {
             </div>
 
             <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#68727E]">
-                SCHEDULE TIMINGS RELEASED BY ORGANIZERS
+              <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#A5ADB8]">
+                06-HOUR ON-SITE INNOVATION HACKATHON
               </span>
 
               <a

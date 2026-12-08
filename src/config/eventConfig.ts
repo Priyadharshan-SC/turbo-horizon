@@ -25,15 +25,26 @@ export interface TrackItem {
   missionScope: string;
 }
 
+export interface TimelineReleaseItem {
+  id: 'hardware' | 'software';
+  code: string;
+  category: string;
+  windowHighlight: string;
+  detail: string;
+  daysBeforeEvent: number;
+  releaseOverrideIso: string | null;
+  buttonLabel: string;
+}
+
 export interface TimelinePhaseItem {
   id: string;
   code: string;
   phase: 'PRE-EVENT' | 'HACKATHON';
   title: string;
   timing: string;
-  summary?: string;
   highlightBadge?: string;
   criticalNote?: string;
+  summary?: string;
   points: string[];
 }
 
@@ -71,22 +82,17 @@ export const eventConfig = {
   hostShort: 'KPRIET',
 
   // Configurable Event Schedule & Links
-  // Organizers: confirm exact event year, ISO start time (e.g. '2027-01-07T09:00:00+05:30'),
-  // and update registrationUrl once active.
   eventYear: 2027,
   eventDateLabel: 'January 7',
-  eventDateNote: 'Year to be confirmed with the organizers',
   eventStartIso: null as string | null,
   durationHours: 6,
   durationLabel: '06 HOURS',
 
-  // Set registrationUrl to a valid HTTPS URL when registration opens.
-  // Leave null / empty while pending; the UI intentionally prevents fake submissions.
-  registrationUrl: null as string | null,
-  registrationPendingMessage:
-    'REGISTRATION LINK WILL BE ANNOUNCED BY THE ORGANIZERS.',
+  // Centralized Registration URL & QR Image configuration
+  registrationUrl: 'https://forms.gle/QuuzfRWD3ozsdpG76' as string | null,
+  registrationQrImage: '/assets/registration-qr.png' as string | null,
 
-  // Organizer-verified social links only. Keep empty until real URLs are provided.
+  // Verified social links only. Keep empty until real URLs are provided.
   socialLinks: [] as SocialLinkItem[],
 
   // Venue Details
@@ -312,81 +318,115 @@ export const eventConfig = {
   // Section 04: Operation Timeline
   timeline: {
     phaseA: {
-      code: 'PHASE A',
-      title: 'PRE-EVENT INTELLIGENCE',
+      code: 'PRE-EVENT INTELLIGENCE',
+      title: 'ADVANCE STATEMENT RELEASE SCHEDULE',
       description:
-        'Teams must prepare their projects in advance based on the assigned problem statements.',
+        'Problem statements are released in advance so teams arrive with a working initial build.',
       releases: [
         {
-          id: 'hardware-release',
+          id: 'hardware',
           code: 'INTEL // HW-14D',
           category: 'HARDWARE PROJECTS',
-          window: '2 WEEKS PRIOR TO JANUARY 7',
-          detail: 'Problem statements will be released two weeks before January 7.',
+          windowHighlight: '2 WEEKS BEFORE JANUARY 7',
+          detail: 'Problem statements released 2 weeks before January 7.',
+          daysBeforeEvent: 14,
+          releaseOverrideIso: null,
+          buttonLabel: 'VIEW HARDWARE STATEMENT',
         },
         {
-          id: 'software-release',
+          id: 'software',
           code: 'INTEL // SW-07D',
           category: 'SOFTWARE PROJECTS',
-          window: '1 WEEK PRIOR TO JANUARY 7',
-          detail: 'Problem statements will be released one week before January 7.',
+          windowHighlight: '1 WEEK BEFORE JANUARY 7',
+          detail: 'Problem statements released 1 week before January 7.',
+          daysBeforeEvent: 7,
+          releaseOverrideIso: null,
+          buttonLabel: 'VIEW SOFTWARE STATEMENT',
         },
-      ],
+      ] as TimelineReleaseItem[],
     },
+    executionWarning: {
+      heading: 'IMPORTANT: YOUR PROJECT MUST BE BUILT BEFORE THE HACKATHON.',
+      support:
+        'Teams are required to develop their initial working implementation in advance, based on the problem statements provided by the organizers.',
+      emphasis: 'ROUND 1 IS FOR PROJECT EVALUATION, NOT PROJECT DEVELOPMENT.',
+    },
+    workflowSteps: [
+      {
+        step: '01',
+        stage: 'BEFORE THE HACKATHON',
+        summary: 'Build your initial working project.',
+        tone: 'default' as const,
+      },
+      {
+        step: '02',
+        stage: 'ROUND 1',
+        summary: 'Evaluation and feedback only.',
+        tone: 'warning' as const,
+      },
+      {
+        step: '03',
+        stage: 'AT THE VENUE AFTER ROUND 1',
+        summary: 'Improve, modify and enhance your existing project.',
+        tone: 'default' as const,
+      },
+      {
+        step: '04',
+        stage: 'ROUND 2',
+        summary: 'Final evaluation of the improved implementation.',
+        tone: 'highlight' as const,
+      },
+    ],
     phaseB: [
       {
         id: 'round-1',
-        code: 'STAGE 01',
+        code: 'PHASE 1',
         phase: 'HACKATHON',
-        title: 'ROUND 01 — INITIAL EVALUATION',
+        title: 'PHASE 1 — ROUND 1: INITIAL PROJECT EVALUATION',
         timing: 'ON ARRIVAL AT VENUE',
-        highlightBadge: 'PRE-BUILT IMPLEMENTATION REQUIRED',
+        highlightBadge: 'EVALUATION & FEEDBACK ONLY',
         criticalNote:
-          'IMPORTANT: Teams must arrive with an already developed initial implementation. Round 1 is not intended for starting development.',
+          'YOU MUST NOT START BUILDING YOUR PROJECT DURING ROUND 1.',
         points: [
-          'Teams are evaluated as they arrive at the venue.',
-          'Idea and innovation assessment.',
-          'Problem-solving approach.',
-          'Initial implementation.',
-          'Working project functionality.',
-          'Evaluators provide feedback and suggested improvements.',
+          'Arrive with an already developed working project.',
+          'Evaluators assess your idea, innovation and problem-solving approach.',
+          'Demonstrate your existing implementation and functionality.',
+          'Receive feedback, suggestions and improvement instructions from the evaluation panel.',
         ],
       },
       {
         id: 'improvement-phase',
-        code: 'STAGE 02',
+        code: 'PHASE 2',
         phase: 'HACKATHON',
-        title: 'IMPROVEMENT PHASE',
-        timing: 'INTER-ROUND SPRINT WINDOW',
-        highlightBadge: 'ITERATE & ELEVATE',
+        title: 'PHASE 2 — ON-SITE IMPROVEMENT',
+        timing: 'AFTER ROUND 1',
+        highlightBadge: 'MODIFY & ENHANCE',
+        summary: 'After Round 1:',
         points: [
-          'Analyze evaluator feedback.',
-          'Fix identified issues.',
-          'Implement recommended changes.',
-          'Improve functionality and performance.',
-          'Prepare the final demonstration.',
+          'Analyze the evaluator feedback.',
+          'Modify your existing project.',
+          'Implement the suggested improvements.',
+          'Fix issues and enhance functionality.',
+          'Prepare the improved version for final evaluation.',
         ],
       },
       {
         id: 'round-2',
-        code: 'STAGE 03',
+        code: 'PHASE 3',
         phase: 'HACKATHON',
-        title: 'ROUND 02 — FINAL EVALUATION',
-        timing: 'SHORTLISTED FINALISTS',
+        title: 'PHASE 3 — ROUND 2: FINAL EVALUATION',
+        timing: 'FINAL DEMONSTRATION',
         highlightBadge: 'FINAL MISSION ASSESSMENT',
-        summary: 'Shortlisted teams undergo final evaluation.',
         points: [
-          'Implementation of evaluator feedback.',
-          'Technical execution.',
-          'Improved functionality.',
-          'Creativity and innovation.',
-          'Final project demonstration.',
-          'Overall solution quality.',
+          'Demonstrate the improvements made after Round 1.',
+          'Show how evaluator suggestions were implemented.',
+          'Present improved functionality and technical execution.',
+          'Demonstrate creativity, innovation and overall solution quality.',
         ],
       },
     ] as TimelinePhaseItem[],
     technicalNotice:
-      '"YOUR FIRST BUILD GETS YOU INTO THE MISSION. YOUR IMPROVEMENTS TAKE YOU TO THE FINISH LINE."',
+      '"BUILD BEFORE YOU ARRIVE. GET EVALUATED IN ROUND 1. IMPROVE WITH FEEDBACK. PRESENT YOUR BEST IN ROUND 2."',
   },
 
   // Section 05: Rewards

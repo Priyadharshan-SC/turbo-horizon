@@ -17,7 +17,11 @@ const trackedSections: { id: string; navHref: string }[] = [
   { id: 'faq', navHref: '#venue' },
 ];
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenRegistration: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenRegistration }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>('');
@@ -174,14 +178,14 @@ export const Navbar: React.FC = () => {
             </span>
           </div>
 
-          <a
-            href="#registration"
-            onClick={(e) => handleLinkClick(e, '#registration')}
-            className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#F5C518] hover:bg-[#D8A900] text-[#080A0D] font-mono-tech text-xs font-bold tracking-[0.14em] uppercase transition-all btn-sweep shadow-[0_0_20px_rgba(245,197,24,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080A0D]"
+          <button
+            type="button"
+            onClick={onOpenRegistration}
+            className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#F5C518] hover:bg-[#D8A900] text-[#080A0D] font-mono-tech text-xs font-bold tracking-[0.14em] uppercase transition-all btn-sweep shadow-[0_0_20px_rgba(245,197,24,0.22)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080A0D]"
           >
             <span>REGISTER NOW</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+          </button>
 
           <button
             type="button"
@@ -238,14 +242,18 @@ export const Navbar: React.FC = () => {
               </ul>
 
               <div className="pt-2">
-                <a
-                  href="#registration"
-                  onClick={(e) => handleLinkClick(e, '#registration')}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#F5C518] hover:bg-[#D8A900] text-[#080A0D] font-mono-tech text-xs font-bold tracking-[0.16em] uppercase transition-colors"
+                <button
+                  type="button"
+                  onClick={() => {
+                    document.body.style.overflow = '';
+                    setMobileOpen(false);
+                    onOpenRegistration();
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#F5C518] hover:bg-[#D8A900] text-[#080A0D] font-mono-tech text-xs font-bold tracking-[0.16em] uppercase transition-colors cursor-pointer"
                 >
                   <span>REGISTER NOW</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
+                </button>
               </div>
             </div>
           </motion.div>

@@ -4,22 +4,12 @@ import { ArrowRight } from 'lucide-react';
 import { eventConfig } from '../config/eventConfig';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
-export const FinalCTA: React.FC = () => {
-  const reducedMotion = usePrefersReducedMotion();
+interface FinalCTAProps {
+  onOpenRegistration: () => void;
+}
 
-  const handleJoinClick = () => {
-    if (eventConfig.registrationUrl && eventConfig.registrationUrl.trim().length > 0) {
-      window.open(eventConfig.registrationUrl, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    const regEl = document.querySelector('#registration');
-    if (regEl) {
-      regEl.scrollIntoView({
-        behavior: reducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    }
-  };
+export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenRegistration }) => {
+  const reducedMotion = usePrefersReducedMotion();
 
   return (
     <section className="horizon-divider relative py-24 sm:py-32 lg:py-36 bg-[#080A0D] overflow-hidden">
@@ -75,7 +65,7 @@ export const FinalCTA: React.FC = () => {
         <div className="mt-9 flex justify-center">
           <button
             type="button"
-            onClick={handleJoinClick}
+            onClick={onOpenRegistration}
             className="inline-flex items-center justify-center gap-3 px-9 py-[1.125rem] bg-[#F5C518] hover:bg-[#FFE047] text-[#080A0D] font-mono-tech text-xs sm:text-sm font-bold tracking-[0.18em] uppercase transition-all btn-sweep shadow-[0_0_38px_rgba(245,197,24,0.38)] hover:shadow-[0_0_52px_rgba(245,197,24,0.58)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080A0D]"
           >
             <span>{eventConfig.finalCta.ctaLabel}</span>

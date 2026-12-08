@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
 import { GlobalSpotlight } from './components/GlobalSpotlight';
@@ -12,8 +13,13 @@ import { VenueSection } from './components/VenueSection';
 import { FAQSection } from './components/FAQSection';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
+import { RegistrationModal } from './components/RegistrationModal';
 
 export function App() {
+  const [registrationModalOpen, setRegistrationModalOpen] = useState(false);
+
+  const openRegistration = () => setRegistrationModalOpen(true);
+
   return (
     <div className="min-h-screen w-full bg-[#080A0D] text-[#F5F5F5] flex flex-col relative">
       <a
@@ -25,22 +31,27 @@ export function App() {
 
       <ScrollProgress />
       <GlobalSpotlight />
-      <Navbar />
+      <Navbar onOpenRegistration={openRegistration} />
 
       <main id="main-content" className="flex-1 w-full">
-        <HeroSection />
+        <HeroSection onOpenRegistration={openRegistration} />
         <MissionBriefing />
         <TracksSection />
         <TimelineSection />
         <PrizeSection />
-        <RegistrationSection />
+        <RegistrationSection onOpenRegistration={openRegistration} />
         <EquipmentChecklist />
         <VenueSection />
         <FAQSection />
-        <FinalCTA />
+        <FinalCTA onOpenRegistration={openRegistration} />
       </main>
 
       <Footer />
+
+      <RegistrationModal
+        isOpen={registrationModalOpen}
+        onClose={() => setRegistrationModalOpen(false)}
+      />
     </div>
   );
 }
