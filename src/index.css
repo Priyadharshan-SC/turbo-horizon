@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #080A0D;
+  --bg-secondary: #10151B;
+  --bg-card: #141A22;
+  --bg-elevated: #1A222C;
+  --accent-primary: #F5C518;
+  --accent-secondary: #D8A900;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A5ADB8;
+  --text-muted: #68727E;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --tech-blue: #3478A8;
+  --status-success: #55C58B;
+}
+
+@layer base {
+  html {
+    background-color: #080A0D;
+    color: #F5F5F5;
+    font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #080A0D;
+    color: #F5F5F5;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  ::selection {
+    background-color: #F5C518;
+    color: #080A0D;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080A0D;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1A222C;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #F5C518;
+  }
+}
+
+.font-display {
+  font-family: "Oswald", Impact, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.bg-tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-micro-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 197, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 197, 24, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.tactical-corners {
+  position: relative;
+}
+
+.tactical-corners::before,
+.tactical-corners::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  transition: border-color 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.tactical-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid rgba(245, 197, 24, 0.55);
+  border-left: 1.5px solid rgba(245, 197, 24, 0.55);
+}
+
+.tactical-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid rgba(245, 197, 24, 0.55);
+  border-right: 1.5px solid rgba(245, 197, 24, 0.55);
+}
+
+.scanline-overlay {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  pointer-events: none;
+}
+
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sweep:hover::after {
+  left: 150%;
+}
+
+@keyframes spotlightSweep {
+  0% {
+    transform: rotate(-16deg) scaleY(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: rotate(12deg) scaleY(1.06);
+    opacity: 0.38;
+  }
+  100% {
+    transform: rotate(-16deg) scaleY(1);
+    opacity: 0.24;
+  }
+}
+
+@keyframes spotlightSecondary {
+  0% {
+    transform: rotate(18deg);
+    opacity: 0.1;
+  }
+  50% {
+    transform: rotate(-10deg);
+    opacity: 0.22;
+  }
+  100% {
+    transform: rotate(18deg);
+    opacity: 0.1;
+  }
+}
+
+@keyframes fogDrift {
+  0% {
+    transform: translate3d(-3%, 0, 0);
+  }
+  50% {
+    transform: translate3d(3%, -1.5%, 0);
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0);
+  }
+}
+
+.animate-spotlight-sweep {
+  animation: spotlightSweep 14s ease-in-out infinite;
+}
+
+.animate-spotlight-secondary {
+  animation: spotlightSecondary 19s ease-in-out infinite;
+}
+
+.animate-fog-drift {
+  animation: fogDrift 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-spotlight-sweep,
+  .animate-spotlight-secondary,
+  .animate-fog-drift {
+    animation: none !important;
+  }
+  .btn-sweep::after {
+    display: none;
+  }
+}
