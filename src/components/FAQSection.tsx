@@ -32,7 +32,7 @@ export const FAQSection: React.FC = () => {
       id="faq"
       className="scroll-mt-20 horizon-divider relative py-16 sm:py-20 lg:py-24 bg-[#10151B] overflow-hidden"
     >
-      <div className="absolute inset-0 bg-tactical-grid opacity-25 pointer-events-none" />
+      <div className="absolute inset-0 bg-tactical-grid opacity-45 pointer-events-none" />
 
       <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">

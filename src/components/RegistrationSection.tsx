@@ -14,6 +14,10 @@ import {
 import { eventConfig } from '../config/eventConfig';
 import { SectionHeader } from './SectionHeader';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import {
+  BatSignalProjection,
+  NocturnalBatSilhouettes,
+} from './GothamVisuals';
 
 const perkIcons = [Utensils, Coffee, Award];
 
@@ -31,7 +35,22 @@ export const RegistrationSection: React.FC<RegistrationSectionProps> = ({
       id="registration"
       className="scroll-mt-20 horizon-divider relative py-16 sm:py-20 lg:py-24 bg-[#080A0D] overflow-hidden"
     >
-      <div className="absolute inset-0 bg-tactical-grid opacity-25 pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <img
+          src={eventConfig.hero.rooftopImage}
+          alt=""
+          loading="lazy"
+          className="w-full h-full object-cover object-bottom opacity-45 brightness-110 grayscale-[65%] contrast-125"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080A0D]/90 via-[#080A0D]/55 to-[#080A0D]/90" />
+        <div className="absolute inset-0 bg-tactical-grid opacity-40" />
+        <BatSignalProjection
+          variant="watermark"
+          size={380}
+          className="hidden lg:flex absolute -top-6 right-12"
+        />
+        <NocturnalBatSilhouettes density="subtle" />
+      </div>
 
       <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
         <SectionHeader

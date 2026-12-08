@@ -4,6 +4,7 @@ import { Clock, Cpu, Trophy, Users } from 'lucide-react';
 import { eventConfig } from '../config/eventConfig';
 import { SectionHeader } from './SectionHeader';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { NocturnalBatSilhouettes } from './GothamVisuals';
 
 const panelIcons = [Clock, Users, Cpu, Trophy];
 
@@ -15,8 +16,19 @@ export const MissionBriefing: React.FC = () => {
       id="overview"
       className="scroll-mt-20 horizon-divider relative py-16 sm:py-20 lg:py-24 bg-[#080A0D] overflow-hidden"
     >
-      {/* Subtle Background Grid */}
-      <div className="absolute inset-0 bg-tactical-grid opacity-25 pointer-events-none" />
+      {/* Neo-Noir Gotham Sentinel & Gargoyle Backdrop */}
+      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <img
+          src={eventConfig.hero.sentinelImage}
+          alt="Dark caped knight perched on a gothic gargoyle overlooking a misty nocturnal city skyline"
+          loading="lazy"
+          className="w-full h-full object-cover object-[78%_28%] opacity-65 brightness-110 contrast-125"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080A0D]/90 via-[#080A0D]/55 to-[#080A0D]/25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080A0D]/85 via-transparent to-[#080A0D]/90" />
+        <div className="absolute inset-0 bg-tactical-grid opacity-35" />
+        <NocturnalBatSilhouettes density="subtle" />
+      </div>
 
       <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">

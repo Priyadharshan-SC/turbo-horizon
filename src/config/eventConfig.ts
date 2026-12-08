@@ -125,6 +125,10 @@ export const eventConfig = {
     secondaryCta: 'EXPLORE THE CHALLENGE',
     scrollPrompt: 'SCROLL TO ENTER GOTHAM',
     backgroundImage: '/assets/hero-skyline.jpg',
+    sentinelImage: '/assets/gotham-sentinel.webp',
+    rooftopImage: '/assets/gotham-rooftop.webp',
+    towerImage: '/assets/gotham-tower.webp',
+    canyonImage: '/assets/gotham-canyon.webp',
     stats: [
       '06 HOURS',
       '06 INNOVATION TRACKS',
@@ -351,32 +355,6 @@ export const eventConfig = {
         'Teams are required to develop their initial working implementation in advance, based on the problem statements provided by the organizers.',
       emphasis: 'ROUND 1 IS FOR PROJECT EVALUATION, NOT PROJECT DEVELOPMENT.',
     },
-    workflowSteps: [
-      {
-        step: '01',
-        stage: 'BEFORE THE HACKATHON',
-        summary: 'Build your initial working project.',
-        tone: 'default' as const,
-      },
-      {
-        step: '02',
-        stage: 'ROUND 1',
-        summary: 'Evaluation and feedback only.',
-        tone: 'warning' as const,
-      },
-      {
-        step: '03',
-        stage: 'AT THE VENUE AFTER ROUND 1',
-        summary: 'Improve, modify and enhance your existing project.',
-        tone: 'default' as const,
-      },
-      {
-        step: '04',
-        stage: 'ROUND 2',
-        summary: 'Final evaluation of the improved implementation.',
-        tone: 'highlight' as const,
-      },
-    ],
     phaseB: [
       {
         id: 'round-1',

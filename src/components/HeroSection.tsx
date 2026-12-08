@@ -4,6 +4,12 @@ import { ArrowDown, ArrowRight, Crosshair, Radio, ShieldCheck } from 'lucide-rea
 import { eventConfig } from '../config/eventConfig';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { MissionCountdown } from './MissionCountdown';
+import {
+  BatSignalProjection,
+  BatmanSentinel,
+  GothamRooftopParapet,
+  NocturnalBatSilhouettes,
+} from './GothamVisuals';
 
 interface RainParticle {
   x: number;
@@ -276,6 +282,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           }}
         />
 
+        {/* Bat-Signal Projection onto Storm Clouds */}
+        <BatSignalProjection
+          variant="hero"
+          size={245}
+          className="hidden sm:flex absolute top-[10%] right-[14%] lg:right-[18%] opacity-95"
+        />
+
+        {/* Subtle Drifting Nocturnal Bat Silhouettes */}
+        <NocturnalBatSilhouettes density="hero" />
+
         {/* Dual-depth rain & golden dust motes */}
         <canvas
           ref={canvasRef}
@@ -283,7 +299,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         />
 
         {/* Subtle tactical HUD grid */}
-        <div className="absolute inset-0 bg-tactical-grid opacity-20" />
+        <div className="absolute inset-0 bg-tactical-grid opacity-30" />
+
+        {/* Batman Sentinel Watching Over Gotham Skyline Canyon */}
+        <BatmanSentinel
+          className="hidden xl:block absolute bottom-0 left-[44%] w-[240px] h-[296px] opacity-85"
+        />
+
+        {/* Foreground Gotham Rooftop Parapet Silhouette */}
+        <GothamRooftopParapet className="opacity-95" />
       </motion.div>
 
       {/* Top HUD Telemetry Coordinate Rail (Edge-to-Edge) */}

@@ -220,6 +220,26 @@
   }
 }
 
+@keyframes batGlide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, -8px, 0) scale(1.04);
+  }
+}
+
+@keyframes signalPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
 .animate-spotlight-sweep {
   animation: spotlightSweep 14s ease-in-out infinite;
 }
@@ -232,13 +252,23 @@
   animation: fogDrift 22s ease-in-out infinite;
 }
 
+.animate-bat-glide {
+  animation: batGlide 13s ease-in-out infinite;
+}
+
+.animate-signal-pulse {
+  animation: signalPulse 6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-spotlight-sweep,
   .animate-spotlight-secondary,
-  .animate-fog-drift {
+  .animate-fog-drift,
+  .animate-bat-glide,
+  .animate-signal-pulse {
     animation: none !important;
   }
   .btn-sweep::after {

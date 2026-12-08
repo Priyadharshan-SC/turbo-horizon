@@ -3,6 +3,12 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { eventConfig } from '../config/eventConfig';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import {
+  BatSignalProjection,
+  BatmanSentinel,
+  GothamRooftopParapet,
+  NocturnalBatSilhouettes,
+} from './GothamVisuals';
 
 interface FinalCTAProps {
   onOpenRegistration: () => void;
@@ -19,21 +25,36 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenRegistration }) => {
           src={eventConfig.hero.backgroundImage}
           alt=""
           loading="lazy"
-          className="w-full h-full object-cover object-bottom opacity-80 brightness-[1.28] contrast-[1.12] scale-x-[-1]"
+          className="w-full h-full object-cover object-bottom opacity-85 brightness-[1.35] contrast-[1.12] scale-x-[-1]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080A0D] via-[#080A0D]/45 to-[#080A0D]/85" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080A0D] via-[#080A0D]/35 to-[#080A0D]/80" />
         {/* Luminous Central Yellow-White Searchlight Cone */}
         <div
           className="absolute inset-x-0 bottom-0 h-full mx-auto w-[580px] max-w-full"
           style={{
             background:
-              'conic-gradient(from 166deg at 50% 106%, transparent 0deg, rgba(255, 246, 200, 0.22) 10deg, rgba(245, 197, 24, 0.1) 20deg, transparent 32deg)',
+              'conic-gradient(from 166deg at 50% 106%, transparent 0deg, rgba(255, 246, 200, 0.28) 10deg, rgba(245, 197, 24, 0.14) 20deg, transparent 32deg)',
             filter: 'blur(12px)',
             mixBlendMode: 'screen',
           }}
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.12),transparent_64%)]" />
-        <div className="absolute inset-0 bg-tactical-grid opacity-20" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.16),transparent_64%)]" />
+        <div className="absolute inset-0 bg-tactical-grid opacity-30" />
+
+        {/* Projected Bat-Signal & Nocturnal Silhouettes */}
+        <BatSignalProjection
+          variant="cta"
+          size={300}
+          className="mx-auto mt-2 opacity-90"
+        />
+        <NocturnalBatSilhouettes density="hero" />
+
+        {/* Caped Batman Sentinel Perched on Rooftop Gazing at the Bat-Signal */}
+        <BatmanSentinel
+          className="hidden md:block absolute bottom-0 left-[2%] lg:left-[6%] xl:left-[10%] w-[240px] lg:w-[300px] h-[300px] lg:h-[370px] opacity-95"
+        />
+
+        <GothamRooftopParapet className="opacity-95" />
       </div>
 
       <motion.div

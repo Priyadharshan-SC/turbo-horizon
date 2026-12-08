@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle,
-  ArrowDown,
-  ArrowRight,
   CheckCircle2,
   Code2,
   Cpu,
@@ -24,6 +22,7 @@ import {
   getReleaseTargetMs,
   pad2,
 } from '../utils/countdown';
+import { BatSignalProjection } from './GothamVisuals';
 
 export const TimelineSection: React.FC = () => {
   const reducedMotion = usePrefersReducedMotion();
@@ -43,7 +42,23 @@ export const TimelineSection: React.FC = () => {
       id="timeline"
       className="scroll-mt-20 horizon-divider relative py-16 sm:py-20 lg:py-24 bg-[#080A0D] overflow-hidden"
     >
-      <div className="absolute inset-0 bg-tactical-grid opacity-25 pointer-events-none" />
+      {/* Nocturnal Gotham Art Deco Tower Backdrop */}
+      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <img
+          src={eventConfig.hero.towerImage}
+          alt=""
+          loading="lazy"
+          className="w-full h-full object-cover object-right opacity-45 brightness-110 grayscale-[60%] contrast-125"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080A0D]/90 via-[#080A0D]/55 to-[#080A0D]/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080A0D] via-transparent to-[#080A0D]" />
+        <div className="absolute inset-0 bg-tactical-grid opacity-40" />
+        <BatSignalProjection
+          variant="watermark"
+          size={380}
+          className="hidden lg:flex absolute top-28 right-10"
+        />
+      </div>
 
       <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
         <SectionHeader
@@ -223,58 +238,8 @@ export const TimelineSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* VISUAL 4-STAGE WORKFLOW DISTINCTION STRIP */}
-        <div className="mt-12">
-          <div className="mb-4 font-mono-tech text-xs tracking-[0.22em] text-[#F5C518] uppercase">
-            EXECUTION SEQUENCE // AT A GLANCE
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
-            {eventConfig.timeline.workflowSteps.map((item, idx) => (
-              <div key={item.step} className="relative flex items-stretch gap-3">
-                <div
-                  className={`flex-1 p-5 border flex flex-col justify-between ${
-                    item.tone === 'warning'
-                      ? 'bg-[#1A160B] border-[#F5C518]'
-                      : item.tone === 'highlight'
-                      ? 'bg-[#141A22] border-[#F5C518]/65'
-                      : 'bg-[#10151B] border-white/15'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2 py-0.5 bg-[#F5C518] text-[#080A0D] font-mono-tech text-[11px] font-bold tracking-[0.16em]">
-                      STEP {item.step}
-                    </span>
-                    {idx < eventConfig.timeline.workflowSteps.length - 1 && (
-                      <ArrowRight
-                        className="hidden xl:block w-4 h-4 text-[#F5C518]"
-                        aria-hidden="true"
-                      />
-                    )}
-                    {idx < eventConfig.timeline.workflowSteps.length - 1 && (
-                      <ArrowDown
-                        className="xl:hidden w-4 h-4 text-[#F5C518]"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-
-                  <div>
-                    <h4 className="font-display text-lg sm:text-xl font-bold tracking-[0.04em] text-[#F5C518] uppercase">
-                      {item.stage}:
-                    </h4>
-                    <p className="mt-1.5 text-sm sm:text-[15px] font-medium text-[#F5F5F5] leading-snug">
-                      {item.summary}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* HACKATHON EXECUTION DETAILED PHASES */}
-        <div className="mt-14 relative pl-6 sm:pl-10 space-y-8">
+        <div className="mt-12 relative pl-6 sm:pl-10 space-y-8">
           <div
             className="absolute left-2.5 sm:left-4 top-2 bottom-4 w-px bg-gradient-to-b from-[#F5C518] via-white/25 to-[#F5C518]/50"
             aria-hidden="true"

@@ -4,6 +4,10 @@ import { Award, Shield } from 'lucide-react';
 import { eventConfig } from '../config/eventConfig';
 import { SectionHeader } from './SectionHeader';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import {
+  BatSignalProjection,
+  NocturnalBatSilhouettes,
+} from './GothamVisuals';
 
 interface AnimatedAmountProps {
   target: number;
@@ -61,12 +65,24 @@ export const PrizeSection: React.FC = () => {
       ref={sectionRef}
       className="scroll-mt-20 horizon-divider relative py-16 sm:py-20 lg:py-24 bg-[#10151B] overflow-hidden"
     >
-      {/* Subtle Spotlight behind First Place */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[480px] bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.16),transparent_68%)] pointer-events-none"
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 bg-tactical-grid opacity-25 pointer-events-none" />
+      {/* Gotham Urban Canyon Night Backdrop & Spotlight */}
+      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <img
+          src={eventConfig.hero.canyonImage}
+          alt=""
+          loading="lazy"
+          className="w-full h-full object-cover object-center opacity-45 brightness-110 grayscale-[60%] contrast-125"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#10151B]/90 via-[#10151B]/50 to-[#10151B]/90" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[480px] bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.22),transparent_68%)]" />
+        <div className="absolute inset-0 bg-tactical-grid opacity-35" />
+        <BatSignalProjection
+          variant="watermark"
+          size={340}
+          className="hidden md:flex absolute top-10 left-10"
+        />
+        <NocturnalBatSilhouettes density="subtle" />
+      </div>
 
       <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
         <SectionHeader
