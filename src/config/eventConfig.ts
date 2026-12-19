@@ -133,7 +133,7 @@ export const eventConfig = {
       '06 HOURS',
       '06 INNOVATION TRACKS',
       '02 EVALUATION ROUNDS',
-      '₹15,000 TOTAL PRIZE POOL',
+      'CASH PRIZES',
     ],
     statusPanel: [
       { label: 'OPERATION STATUS', value: 'REGISTRATION INFORMATION' },
@@ -183,7 +183,7 @@ export const eventConfig = {
     },
     {
       code: 'PANEL 04',
-      value: '₹15,000 REWARD POOL',
+      value: 'CASH PRIZES',
       label: 'TOTAL BOUNTY',
       detail: 'Cash prizes for the top two teams.',
     },
@@ -412,27 +412,24 @@ export const eventConfig = {
     firstPlace: {
       rank: 'FIRST PLACE',
       code: 'TIER 01 // APEX BOUNTY',
-      amount: 10000,
-      formatted: '₹10,000',
+      label: 'CASH PRIZE',
       subtitle: 'Top-performing squad across final technical and innovation evaluation.',
     },
     secondPlace: {
       rank: 'SECOND PLACE',
       code: 'TIER 02 // VANGUARD BOUNTY',
-      amount: 5000,
-      formatted: '₹5,000',
+      label: 'CASH PRIZE',
       subtitle: 'Runner-up squad recognized for execution, resilience, and refinement.',
     },
     totalPool: {
-      label: 'TOTAL PRIZE POOL',
-      amount: 15000,
-      formatted: '₹15,000',
+      label: 'REWARD POOL',
+      value: 'CASH PRIZE',
     },
   },
 
   // Section 06: Registration Protocol
   registration: {
-    fee: '₹500 per individual.',
+    fee: '₹300 per individual.',
     teamSize: {
       min: 2,
       max: 4,
@@ -440,7 +437,7 @@ export const eventConfig = {
     },
     rules: [
       'Every participant must register individually.',
-      'Every participant must pay ₹500 individually.',
+      'Every participant must pay ₹300 individually.',
       'Team formation links will be shared with team leaders after registration closes.',
       'Organizers will share the problem statements and detailed guidelines.',
       'Projects must be based on organizer-provided problem statements.',
@@ -535,7 +532,7 @@ export const eventConfig = {
       id: 'faq-fee',
       code: 'Q-03',
       question: 'What is the registration fee?',
-      answer: '₹500 per individual.',
+      answer: '₹300 per individual.',
     },
     {
       id: 'faq-problem-statements',

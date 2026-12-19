@@ -79,7 +79,7 @@ export const RegistrationSection: React.FC<RegistrationSectionProps> = ({
                   <Wallet className="w-4 h-4 text-[#F5C518]" aria-hidden="true" />
                 </div>
                 <div className="font-display text-3xl sm:text-4xl font-bold tracking-[0.03em] text-[#F5F5F5] uppercase">
-                  ₹500
+                  ₹300
                 </div>
                 <p className="mt-1.5 text-sm text-[#A5ADB8]">
                   {eventConfig.registration.fee}

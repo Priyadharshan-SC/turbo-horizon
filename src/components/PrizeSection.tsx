@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { Award, Shield } from 'lucide-react';
 import { eventConfig } from '../config/eventConfig';
 import { SectionHeader } from './SectionHeader';
@@ -9,60 +9,12 @@ import {
   NocturnalBatSilhouettes,
 } from './GothamVisuals';
 
-interface AnimatedAmountProps {
-  target: number;
-  inView: boolean;
-  reducedMotion: boolean;
-}
-
-const AnimatedAmount: React.FC<AnimatedAmountProps> = ({
-  target,
-  inView,
-  reducedMotion,
-}) => {
-  const [displayValue, setDisplayValue] = useState(
-    reducedMotion ? target : 0
-  );
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setDisplayValue(target);
-      return;
-    }
-    if (!inView) return;
-
-    let frameId = 0;
-    const duration = 1200;
-    const startTime = performance.now();
-
-    const step = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // Cubic ease-out
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplayValue(Math.round(target * eased));
-
-      if (progress < 1) {
-        frameId = window.requestAnimationFrame(step);
-      }
-    };
-
-    frameId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(frameId);
-  }, [inView, target, reducedMotion]);
-
-  return <span>₹{displayValue.toLocaleString('en-IN')}</span>;
-};
-
 export const PrizeSection: React.FC = () => {
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
   const reducedMotion = usePrefersReducedMotion();
 
   return (
     <section
       id="rewards"
-      ref={sectionRef}
       className="scroll-mt-20 horizon-divider relative py-16 sm:py-20 lg:py-24 bg-[#10151B] overflow-hidden"
     >
       {/* Gotham Urban Canyon Night Backdrop & Spotlight */}
@@ -140,12 +92,8 @@ export const PrizeSection: React.FC = () => {
               {eventConfig.rewards.firstPlace.rank}
             </div>
 
-            <div className="mt-2 font-display text-6xl sm:text-7xl md:text-[5.25rem] font-bold tracking-[0.02em] leading-none text-[#F5C518]">
-              <AnimatedAmount
-                target={eventConfig.rewards.firstPlace.amount}
-                inView={inView}
-                reducedMotion={reducedMotion}
-              />
+            <div className="mt-2 font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-[0.04em] leading-none text-[#F5C518] uppercase">
+              {eventConfig.rewards.firstPlace.label}
             </div>
 
             <p className="mt-5 text-sm sm:text-base text-[#A5ADB8] max-w-md leading-relaxed">
@@ -179,12 +127,8 @@ export const PrizeSection: React.FC = () => {
               {eventConfig.rewards.secondPlace.rank}
             </div>
 
-            <div className="mt-2 font-display text-5xl sm:text-6xl font-bold tracking-[0.02em] leading-none text-[#F5F5F5]">
-              <AnimatedAmount
-                target={eventConfig.rewards.secondPlace.amount}
-                inView={inView}
-                reducedMotion={reducedMotion}
-              />
+            <div className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-[0.04em] leading-none text-[#F5F5F5] uppercase">
+              {eventConfig.rewards.secondPlace.label}
             </div>
 
             <p className="mt-4 text-sm text-[#A5ADB8] leading-relaxed">
@@ -198,7 +142,7 @@ export const PrizeSection: React.FC = () => {
           </motion.article>
         </div>
 
-        {/* Total Prize Pool Bar */}
+        {/* Reward Pool Bar */}
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 16 }}
           whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
@@ -212,12 +156,8 @@ export const PrizeSection: React.FC = () => {
               {eventConfig.rewards.totalPool.label}
             </span>
           </div>
-          <div className="font-display text-3xl sm:text-4xl font-bold tracking-[0.04em] text-[#F5F5F5]">
-            <AnimatedAmount
-              target={eventConfig.rewards.totalPool.amount}
-              inView={inView}
-              reducedMotion={reducedMotion}
-            />
+          <div className="font-display text-3xl sm:text-4xl font-bold tracking-[0.06em] text-[#F5C518] uppercase">
+            {eventConfig.rewards.totalPool.value}
           </div>
         </motion.div>
       </div>

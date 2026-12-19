@@ -107,7 +107,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   INDIVIDUAL FEE
                 </span>
                 <span className="mt-0.5 block font-mono-tech text-xs sm:text-sm font-bold text-[#F5C518]">
-                  ₹500 / PERSON
+                  ₹300 / PERSON
                 </span>
               </div>
               <div className="bg-[#141A22] border border-white/10 px-3.5 py-2.5">
@@ -190,7 +190,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-2.5 text-xs text-[#A5ADB8]">
               <ShieldCheck className="w-4 h-4 text-[#F5C518] shrink-0" aria-hidden="true" />
               <span>
-                Every participant must register and pay ₹500 individually.
+                Every participant must register and pay ₹300 individually.
               </span>
             </div>
           </motion.div>
