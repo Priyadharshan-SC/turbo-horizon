@@ -41,26 +41,3 @@ export function getEventAnchorMs(eventYear: number, eventStartIso: string | null
   }
   return Date.parse(`${eventYear}-02-06T00:00:00+05:30`);
 }
-
-export function getReleaseTargetMs(
-  eventYear: number,
-  eventStartIso: string | null,
-  daysBefore: number,
-  overrideIso: string | null
-): number {
-  if (overrideIso) {
-    const parsed = Date.parse(overrideIso);
-    if (Number.isFinite(parsed)) return parsed;
-  }
-  const eventMs = getEventAnchorMs(eventYear, eventStartIso);
-  return eventMs - daysBefore * 86400 * 1000;
-}
-
-export function formatTargetDate(ms: number): string {
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'Asia/Kolkata',
-  }).format(new Date(ms));
-}

@@ -1,42 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle,
   CheckCircle2,
   Code2,
   Cpu,
-  Eye,
+  LockKeyhole,
   Layers,
   ShieldAlert,
 } from 'lucide-react';
-import {
-  eventConfig,
-  type TimelineReleaseItem,
-} from '../config/eventConfig';
+import { eventConfig } from '../config/eventConfig';
 import { SectionHeader } from './SectionHeader';
-import { StatementModal } from './StatementModal';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import {
-  computeCountdown,
-  formatTargetDate,
-  getReleaseTargetMs,
-  pad2,
-} from '../utils/countdown';
 import { BatSignalProjection } from './GothamVisuals';
 
 export const TimelineSection: React.FC = () => {
   const reducedMotion = usePrefersReducedMotion();
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
-  const [activeStatement, setActiveStatement] =
-    useState<TimelineReleaseItem | null>(null);
-
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setNowMs(Date.now());
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, []);
-
   return (
     <section
       id="timeline"
@@ -85,123 +64,34 @@ export const TimelineSection: React.FC = () => {
                 {eventConfig.timeline.phaseA.title}
               </h3>
             </div>
-            <span className="px-3.5 py-1.5 bg-[#141A22] border border-[#F5C518]/45 font-mono-tech text-[11px] tracking-[0.18em] text-[#F5C518] uppercase">
-              PRE-HACKATHON RELEASE WINDOWS
-            </span>
           </div>
 
-          {/* Hardware vs Software Prominent Countdown Release Panels */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {eventConfig.timeline.phaseA.releases.map((rel) => {
-              const isHardware = rel.id === 'hardware';
-              const Icon = isHardware ? Cpu : Code2;
-              const targetMs = getReleaseTargetMs(
-                eventConfig.eventYear,
-                eventConfig.eventStartIso,
-                rel.daysBeforeEvent,
-                rel.releaseOverrideIso
-              );
-              const countdown = computeCountdown(targetMs, nowMs);
-
+          <div className="grid gap-5 md:grid-cols-2">
+            {eventConfig.timeline.phaseA.categories.map(({ id, title }) => {
+              const Icon = id === 'hardware' ? Cpu : Code2;
               return (
                 <article
-                  key={rel.id}
-                  className={`relative flex flex-col justify-between bg-[#141A22] border p-6 sm:p-7 transition-all duration-300 ${
-                    isHardware
-                      ? 'border-[#F5C518]/50 hover:border-[#F5C518]'
-                      : 'border-[#3478A8]/55 hover:border-[#F5C518]'
-                  }`}
+                  key={id}
+                  className="relative isolate overflow-hidden border border-white/15 border-l-2 border-l-[#F5C518] bg-gradient-to-br from-[#1A222C] to-[#080A0D] p-5 sm:p-7"
                 >
-                  {/* Top Category Bar */}
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className={`w-10 h-10 flex items-center justify-center border ${
-                            isHardware
-                              ? 'border-[#F5C518]/50 bg-[#F5C518]/12 text-[#F5C518]'
-                              : 'border-[#3478A8]/60 bg-[#3478A8]/15 text-[#F5C518]'
-                          }`}
-                        >
-                          <Icon className="w-5 h-5" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <span className="block font-mono-tech text-[10px] tracking-[0.2em] text-[#A5ADB8]">
-                            {rel.code}
-                          </span>
-                          <h4 className="font-display text-2xl sm:text-[26px] font-bold tracking-[0.04em] text-[#F5F5F5] uppercase leading-tight">
-                            {rel.category}
-                          </h4>
-                        </div>
-                      </div>
-
-                      <span
-                        className={`px-2.5 py-1 font-mono-tech text-[10px] font-bold tracking-[0.18em] uppercase ${
-                          countdown.isComplete
-                            ? 'bg-[#55C58B]/20 text-[#55C58B] border border-[#55C58B]/45'
-                            : 'bg-[#F5C518] text-[#080A0D]'
-                        }`}
-                      >
-                        {countdown.isComplete ? 'RELEASED' : 'UPCOMING'}
-                      </span>
-                    </div>
-
-                    {/* Bold, Oversized Yellow Release Period Highlight */}
-                    <div className="my-4 bg-[#080A0D] border-l-4 border-[#F5C518] px-4 py-3.5">
-                      <span className="block font-mono-tech text-[10px] tracking-[0.2em] text-[#A5ADB8] uppercase">
-                        STATEMENT RELEASE SCHEDULE
-                      </span>
-                      <div className="mt-1 font-display text-2xl sm:text-3xl md:text-[2rem] font-bold tracking-[0.04em] text-[#F5C518] uppercase leading-none">
-                        {rel.windowHighlight}
-                      </div>
-                      <span className="mt-2 block font-mono-tech text-[11px] tracking-[0.14em] text-[#D0D6DF]">
-                        TARGET DATE: {formatTargetDate(targetMs).toUpperCase()}
-                      </span>
-                    </div>
-
-                    {/* Inline Countdown Timer Display */}
-                    {countdown.isComplete ? (
-                      <div className="mb-5 bg-[#55C58B]/10 border border-[#55C58B]/40 py-3 px-4 text-center font-mono-tech text-xs font-bold tracking-[0.2em] text-[#55C58B] uppercase">
-                        STATUS: RELEASED
-                      </div>
-                    ) : (
-                      <div
-                        className="mb-5 grid grid-cols-4 gap-2 text-center"
-                        aria-live="off"
-                      >
-                        {[
-                          { v: pad2(countdown.days), l: 'DAYS' },
-                          { v: pad2(countdown.hours), l: 'HRS' },
-                          { v: pad2(countdown.minutes), l: 'MIN' },
-                          { v: pad2(countdown.seconds), l: 'SEC' },
-                        ].map((unit) => (
-                          <div
-                            key={unit.l}
-                            className="bg-[#0B0E13] border border-white/10 py-2 px-1"
-                          >
-                            <span className="block font-display text-xl sm:text-2xl font-bold text-[#F5F5F5] tabular-nums leading-none">
-                              {unit.v}
-                            </span>
-                            <span className="block font-mono-tech text-[9px] tracking-[0.18em] text-[#68727E] mt-1">
-                              {unit.l}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    <p className="text-sm text-[#A5ADB8] mb-5">{rel.detail}</p>
+                  <Icon
+                    aria-hidden="true"
+                    strokeWidth={1}
+                    className="absolute -bottom-10 -right-6 -z-10 h-48 w-48 -rotate-12 text-white/[0.055]"
+                  />
+                  <div className="flex items-center justify-between gap-3">
+                    <Icon aria-hidden="true" className="h-8 w-8 text-[#F5C518]" />
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#F5C518]/30 bg-[#F5C518]/5 px-3 py-1.5 font-mono-tech text-xs uppercase tracking-widest text-[#F5C518]">
+                      <LockKeyhole aria-hidden="true" className="h-3.5 w-3.5" />
+                      Coming soon
+                    </span>
                   </div>
-
-                  {/* Preview Statement Action Button */}
-                  <button
-                    type="button"
-                    onClick={() => setActiveStatement(rel)}
-                    className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 bg-[#080A0D] hover:bg-[#F5C518] border border-[#F5C518]/65 text-[#F5C518] hover:text-[#080A0D] font-mono-tech text-xs font-bold tracking-[0.16em] uppercase transition-all btn-sweep cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
-                  >
-                    <Eye className="w-4 h-4" aria-hidden="true" />
-                    <span>{rel.buttonLabel}</span>
-                  </button>
+                  <h4 className="mt-6 font-display text-3xl font-bold uppercase tracking-wide text-white">
+                    {title}
+                  </h4>
+                  <p className="mt-1 text-base text-slate-300">
+                    Problem statements will be revealed soon.
+                  </p>
                 </article>
               );
             })}
@@ -371,12 +261,6 @@ export const TimelineSection: React.FC = () => {
           </div>
         </motion.div>
       </div>
-
-      {/* Interactive Hardware / Software Statement Preview Modal */}
-      <StatementModal
-        statement={activeStatement}
-        onClose={() => setActiveStatement(null)}
-      />
     </section>
   );
 };

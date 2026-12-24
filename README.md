@@ -32,7 +32,6 @@ src/
 │   ├── SectionHeader.tsx
 │   ├── Navbar.tsx               # Active-section highlighting & mobile drawer
 │   ├── RegistrationModal.tsx    # Gotham QR & direct link registration modal
-│   ├── StatementModal.tsx       # Hardware/Software statement preview countdown
 │   ├── HeroSection.tsx
 │   ├── MissionBriefing.tsx
 │   ├── TrackVisual.tsx
@@ -81,7 +80,7 @@ All event metadata is centralized in `src/config/eventConfig.ts` so organizers c
 - `registrationUrl`: Official registration link (`https://forms.gle/QuuzfRWD3ozsdpG76`), opened via the `REGISTER VIA LINK` button inside `RegistrationModal`.
 - `registrationQrImage`: Configured to `'/assets/registration-qr.png'` (generated via Python `qrcode` from `registrationUrl`). Set to `null` if you need to display the placeholder state instead.
 - `eventStartIso`: Set to `null` (counts down live to February 6 of `eventYear`). Set an ISO 8601 timestamp (e.g., `'2027-02-06T09:00:00+05:30'`) to lock onto the exact launch hour and 6-hour sprint countdown.
-- `eventYear` / `eventDateLabel`: Configured to `2027` and `February 6` for the on-site final. Statement release overrides retain the January 7 preparation reference (December 24 and 31, 2026, IST).
+- `eventYear` / `eventDateLabel`: Configured to `2027` and `February 6` for the on-site final. Hardware and software problem statements are marked as coming soon.
 - `socialLinks`: Empty by default; add verified organizer URLs to render social links in the footer.
 
 ## Licensing & Attribution

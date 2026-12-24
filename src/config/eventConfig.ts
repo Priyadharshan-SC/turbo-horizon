@@ -25,17 +25,6 @@ export interface TrackItem {
   missionScope: string;
 }
 
-export interface TimelineReleaseItem {
-  id: 'hardware' | 'software';
-  code: string;
-  category: string;
-  windowHighlight: string;
-  detail: string;
-  daysBeforeEvent: number;
-  releaseOverrideIso: string | null;
-  buttonLabel: string;
-}
-
 export interface TimelinePhaseItem {
   id: string;
   code: string;
@@ -323,31 +312,11 @@ export const eventConfig = {
   timeline: {
     phaseA: {
       code: 'PRE-EVENT INTELLIGENCE',
-      title: 'ADVANCE STATEMENT RELEASE SCHEDULE',
-      description:
-        'Problem statements are released in advance so teams arrive with a working initial build.',
-      releases: [
-        {
-          id: 'hardware',
-          code: 'INTEL // HW-14D',
-          category: 'HARDWARE PROJECTS',
-          windowHighlight: '2 WEEKS BEFORE JANUARY 7',
-          detail: 'Problem statements released 2 weeks before January 7.',
-          daysBeforeEvent: 14,
-          releaseOverrideIso: '2026-12-24T00:00:00+05:30',
-          buttonLabel: 'VIEW HARDWARE STATEMENT',
-        },
-        {
-          id: 'software',
-          code: 'INTEL // SW-07D',
-          category: 'SOFTWARE PROJECTS',
-          windowHighlight: '1 WEEK BEFORE JANUARY 7',
-          detail: 'Problem statements released 1 week before January 7.',
-          daysBeforeEvent: 7,
-          releaseOverrideIso: '2026-12-31T00:00:00+05:30',
-          buttonLabel: 'VIEW SOFTWARE STATEMENT',
-        },
-      ] as TimelineReleaseItem[],
+      title: 'Problem statements',
+      categories: [
+        { id: 'hardware', title: 'Hardware' },
+        { id: 'software', title: 'Software' },
+      ],
     },
     executionWarning: {
       heading: 'IMPORTANT: BRING A WORKING PROJECT TO KPRIET.',
@@ -537,9 +506,9 @@ export const eventConfig = {
     {
       id: 'faq-problem-statements',
       code: 'Q-04',
-      question: 'Will problem statements be provided in advance?',
+      question: 'When will the problem statements be available?',
       answer:
-        'Yes. Hardware statements are released two weeks before January 7, and software statements one week before January 7.',
+        'Hardware and software problem statements will be revealed soon. The organizers will share the guidelines with them.',
     },
     {
       id: 'faq-start-at-venue',
