@@ -1,6 +1,6 @@
 # TURBO HORIZON 1.0 — GOTHAM PROTOCOL
 
-Official event website for **TURBO HORIZON 1.0**, a six-hour student innovation hackathon hosted at **KPR Institute of Engineering and Technology** (Arasur, Coimbatore, Tamil Nadu).
+Official event website for **TURBO HORIZON 1.0**, a 24-hour hackathon presented by Neuranest Department Association with 18 hours online from registration and a six-hour final hosted at **KPR Institute of Engineering and Technology** (Arasur, Coimbatore, Tamil Nadu).
 
 ## Tech Stack
 
@@ -80,8 +80,8 @@ All event metadata is centralized in `src/config/eventConfig.ts` so organizers c
 
 - `registrationUrl`: Official registration link (`https://forms.gle/QuuzfRWD3ozsdpG76`), opened via the `REGISTER VIA LINK` button inside `RegistrationModal`.
 - `registrationQrImage`: Configured to `'/assets/registration-qr.png'` (generated via Python `qrcode` from `registrationUrl`). Set to `null` if you need to display the placeholder state instead.
-- `eventStartIso`: Set to `null` (counts down live to January 7 of `eventYear`). Set an ISO 8601 timestamp (e.g., `'2027-01-07T09:00:00+05:30'`) to lock onto the exact launch hour and 6-hour sprint countdown.
-- `eventYear` / `eventDateLabel`: Configured to `2027` and `January 7` (used across countdowns and statement release targets).
+- `eventStartIso`: Set to `null` (counts down live to February 6 of `eventYear`). Set an ISO 8601 timestamp (e.g., `'2027-02-06T09:00:00+05:30'`) to lock onto the exact launch hour and 6-hour sprint countdown.
+- `eventYear` / `eventDateLabel`: Configured to `2027` and `February 6` for the on-site final. Statement release overrides retain the January 7 preparation reference (December 24 and 31, 2026, IST).
 - `socialLinks`: Empty by default; add verified organizer URLs to render social links in the footer.
 
 ## Licensing & Attribution

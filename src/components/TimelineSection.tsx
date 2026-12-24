@@ -64,7 +64,7 @@ export const TimelineSection: React.FC = () => {
         <SectionHeader
           label="03 / OPERATION TIMELINE"
           heading={'EVERY SECOND\nCOUNTS.'}
-          description="Advance problem statements enable teams to build before arrival, refine from evaluator feedback, and compete at peak execution."
+          description="Start 18 hours of online development when you register. Bring your working project to KPRIET on 06 February 2027 for six hours of demos, improvements and judging."
           className="mb-14"
         />
 
@@ -257,7 +257,7 @@ export const TimelineSection: React.FC = () => {
                 ON-SITE PROTOCOL
               </span>
               <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[0.05em] text-[#F5F5F5] uppercase">
-                HACKATHON EVALUATION WORKFLOW
+                ON-SITE EVALUATION • 6 HOURS
               </h3>
             </div>
           </div>

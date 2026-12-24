@@ -33,8 +33,8 @@ export const VenueSection: React.FC = () => {
       icon: Calendar,
     },
     {
-      label: 'DURATION',
-      value: `${eventConfig.durationHours} hours`,
+      label: 'ON-SITE DURATION',
+      value: `${eventConfig.offlineHours} hours`,
       icon: Clock,
     },
     {
@@ -246,7 +246,7 @@ export const VenueSection: React.FC = () => {
 
             <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#A5ADB8]">
-                06-HOUR ON-SITE INNOVATION HACKATHON
+                6-HOUR ON-SITE FINAL
               </span>
 
               <a

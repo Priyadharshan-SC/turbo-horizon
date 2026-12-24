@@ -47,13 +47,12 @@ export const MissionBriefing: React.FC = () => {
             className="lg:col-span-6 space-y-4 lg:pt-8"
           >
             <p className="text-base sm:text-lg text-[#F5F5F5]/90 leading-relaxed">
-              Turbo Horizon 1.0 is an intensive six-hour innovation hackathon where
-              student innovators, developers and creative thinkers collaborate to
-              transform ideas into impactful solutions.
+              Start your 18 hours of online development from anywhere on the day you register.
+              Build a working solution to a problem set by the organizers.
             </p>
             <p className="text-base sm:text-lg text-[#A5ADB8] leading-relaxed">
-              Participants will work on organizer-provided problem statements and
-              develop working solutions under time constraints.
+              On 06 February 2027, bring your project to KPRIET for the final six hours.
+              Present it to the judges, apply their feedback and compete for cash prizes.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-4 font-mono-tech text-xs tracking-[0.18em] text-[#68727E]">
               <span className="text-[#F5C518]">DIRECTIVE // 01</span>

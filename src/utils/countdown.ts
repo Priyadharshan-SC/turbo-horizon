@@ -39,7 +39,7 @@ export function getEventAnchorMs(eventYear: number, eventStartIso: string | null
     const parsed = Date.parse(eventStartIso);
     if (Number.isFinite(parsed)) return parsed;
   }
-  return Date.parse(`${eventYear}-01-07T00:00:00+05:30`);
+  return Date.parse(`${eventYear}-02-06T00:00:00+05:30`);
 }
 
 export function getReleaseTargetMs(

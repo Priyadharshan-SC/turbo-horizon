@@ -77,16 +77,16 @@ export const eventConfig = {
   // Core Identity
   brandName: 'TURBO HORIZON 1.0',
   protocolName: 'GOTHAM PROTOCOL',
-  tagline: 'THE NEXT GENERATION OF INNOVATORS',
+  tagline: 'BUILD FAST. THINK FAR.',
   hostInstitution: 'KPR Institute of Engineering and Technology',
   hostShort: 'KPRIET',
 
   // Configurable Event Schedule & Links
   eventYear: 2027,
-  eventDateLabel: 'January 7',
+  eventDateLabel: 'February 6',
   eventStartIso: null as string | null,
-  durationHours: 6,
-  durationLabel: '06 HOURS',
+  offlineHours: 6,
+  durationLabel: '24 HOURS',
 
   // Centralized Registration URL & QR Image configuration
   registrationUrl: 'https://forms.gle/QuuzfRWD3ozsdpG76' as string | null,
@@ -116,12 +116,12 @@ export const eventConfig = {
 
   // Hero Content & Telemetry
   hero: {
-    topLabel: 'KPR INSTITUTE OF ENGINEERING AND TECHNOLOGY PRESENTS',
-    quote: '"THE FUTURE DOESN\'T BUILD ITSELF. YOU DO."',
-    subHeading: 'A 6-HOUR INNOVATION HACKATHON',
+    topLabel: 'NEURANEST – DEPARTMENT ASSOCIATION PROUDLY PRESENTS',
+    quote: 'BUILD FAST. THINK FAR.',
+    subHeading: 'A 24-HOUR HACKATHON',
     description:
-      'Bring your squad. Decode real-world challenges. Build solutions that matter.',
-    primaryCta: 'ENTER THE MISSION',
+      'Build online for 18 hours from registration, then join us for 6 hours at KPRIET on 06 February 2027.',
+    primaryCta: 'REGISTER NOW',
     secondaryCta: 'EXPLORE THE CHALLENGE',
     scrollPrompt: 'SCROLL TO ENTER GOTHAM',
     backgroundImage: '/assets/hero-skyline.jpg',
@@ -130,7 +130,7 @@ export const eventConfig = {
     towerImage: '/assets/gotham-tower.webp',
     canyonImage: '/assets/gotham-canyon.webp',
     stats: [
-      '06 HOURS',
+      '24 HOURS',
       '06 INNOVATION TRACKS',
       '02 EVALUATION ROUNDS',
       'CASH PRIZES',
@@ -139,7 +139,7 @@ export const eventConfig = {
       { label: 'OPERATION STATUS', value: 'REGISTRATION INFORMATION' },
       { label: 'LOCATION', value: 'KPR INSTITUTE OF ENGINEERING AND TECHNOLOGY' },
       { label: 'MISSION CLASS', value: 'STUDENT INNOVATION' },
-      { label: 'DURATION', value: '06 HOURS' },
+      { label: 'DURATION', value: '24 HOURS' },
     ],
   },
 
@@ -165,9 +165,9 @@ export const eventConfig = {
   briefingPanels: [
     {
       code: 'PANEL 01',
-      value: '06 HOURS',
+      value: '24 HOURS',
       label: 'MISSION DURATION',
-      detail: 'Non-stop innovation sprint.',
+      detail: '18 hours online and 6 hours at KPRIET.',
     },
     {
       code: 'PANEL 02',
@@ -258,7 +258,7 @@ export const eventConfig = {
       id: 'internet-of-things',
       code: 'DIV // 04',
       domain: 'HARDWARE & VISION',
-      title: 'INTERNET OF THINGS',
+      title: 'INTERNET OF THINGS (IoT)',
       subtitle: 'CONNECTED EDGE TELEMETRY',
       description:
         'Connect devices, sensors and physical environments to create intelligent connected systems.',
@@ -334,7 +334,7 @@ export const eventConfig = {
           windowHighlight: '2 WEEKS BEFORE JANUARY 7',
           detail: 'Problem statements released 2 weeks before January 7.',
           daysBeforeEvent: 14,
-          releaseOverrideIso: null,
+          releaseOverrideIso: '2026-12-24T00:00:00+05:30',
           buttonLabel: 'VIEW HARDWARE STATEMENT',
         },
         {
@@ -344,13 +344,13 @@ export const eventConfig = {
           windowHighlight: '1 WEEK BEFORE JANUARY 7',
           detail: 'Problem statements released 1 week before January 7.',
           daysBeforeEvent: 7,
-          releaseOverrideIso: null,
+          releaseOverrideIso: '2026-12-31T00:00:00+05:30',
           buttonLabel: 'VIEW SOFTWARE STATEMENT',
         },
       ] as TimelineReleaseItem[],
     },
     executionWarning: {
-      heading: 'IMPORTANT: YOUR PROJECT MUST BE BUILT BEFORE THE HACKATHON.',
+      heading: 'IMPORTANT: BRING A WORKING PROJECT TO KPRIET.',
       support:
         'Teams are required to develop their initial working implementation in advance, based on the problem statements provided by the organizers.',
       emphasis: 'ROUND 1 IS FOR PROJECT EVALUATION, NOT PROJECT DEVELOPMENT.',
@@ -366,7 +366,7 @@ export const eventConfig = {
         criticalNote:
           'YOU MUST NOT START BUILDING YOUR PROJECT DURING ROUND 1.',
         points: [
-          'Arrive with an already developed working project.',
+          'Teams present their working projects in arrival order.',
           'Evaluators assess your idea, innovation and problem-solving approach.',
           'Demonstrate your existing implementation and functionality.',
           'Receive feedback, suggestions and improvement instructions from the evaluation panel.',
@@ -396,7 +396,7 @@ export const eventConfig = {
         timing: 'FINAL DEMONSTRATION',
         highlightBadge: 'FINAL MISSION ASSESSMENT',
         points: [
-          'Demonstrate the improvements made after Round 1.',
+          'Shortlisted teams demonstrate improvements made after Round 1.',
           'Show how evaluator suggestions were implemented.',
           'Present improved functionality and technical execution.',
           'Demonstrate creativity, innovation and overall solution quality.',
@@ -443,11 +443,11 @@ export const eventConfig = {
       'Projects must be based on organizer-provided problem statements.',
     ],
     perks: [
-      'Complimentary lunch.',
-      'Two refreshment breaks.',
-      'Participation certificates for registered attendees.',
+      'Complimentary afternoon lunch.',
+      'Two refreshment breaks during the on-site session.',
+      'Certificates for all participants and special certificates for winners.',
     ],
-    ctaLabel: 'REGISTER AS AN OPERATIVE',
+    ctaLabel: 'REGISTER NOW',
   },
 
   // Section 07: Equipment Checklist
@@ -570,7 +570,7 @@ export const eventConfig = {
       id: 'faq-certificates',
       code: 'Q-09',
       question: 'Will participants receive certificates?',
-      answer: 'Yes. Registered attendees receive participation certificates.',
+      answer: 'Yes. All participants receive certificates. Winners also receive special certificates.',
     },
     {
       id: 'faq-hardware',
@@ -585,7 +585,7 @@ export const eventConfig = {
     headingLine1: 'THE NIGHT IS DARK.',
     headingLine2: "YOUR IDEAS SHOULDN'T BE.",
     supportingText:
-      'One city. Six innovation divisions. Two evaluation rounds. Six hours to build something extraordinary.',
+      'Form a team of 2–4 and choose one of six tracks. Compete for cash prizes in the 24-hour hackathon.',
     ctaLabel: 'JOIN TURBO HORIZON 1.0',
     secondaryText: 'BUILT BY INNOVATORS. POWERED BY POSSIBILITY.',
     backgroundImage: '/assets/cta-skyline.jpg',

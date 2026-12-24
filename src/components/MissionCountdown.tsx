@@ -11,7 +11,7 @@ import {
 
 export const MissionCountdown: React.FC = () => {
   const reducedMotion = usePrefersReducedMotion();
-  const sprintTotalSeconds = eventConfig.durationHours * 3600;
+  const sprintTotalSeconds = eventConfig.offlineHours * 3600;
 
   const configuredStartMs = eventConfig.eventStartIso
     ? Date.parse(eventConfig.eventStartIso)
@@ -31,9 +31,9 @@ export const MissionCountdown: React.FC = () => {
     return () => window.clearInterval(interval);
   }, []);
 
-  let headerLabel = 'GOTHAM CHRONOGRAPH // T-MINUS';
-  let statusBadge = `JAN 07 • ${eventConfig.eventYear}`;
-  let footerLeft = `06-HOUR SPRINT // ${eventConfig.eventDateLabel.toUpperCase()}`;
+  let headerLabel = 'ON-SITE COUNTDOWN';
+  let statusBadge = `FEB 06 • ${eventConfig.eventYear}`;
+  let footerLeft = `6 HOURS ON SITE // ${eventConfig.eventDateLabel.toUpperCase()}`;
   let footerRight = `${eventConfig.hostShort} • PRE-BUILT PROJECT REQUIRED`;
   let breakdown = computeCountdown(targetDateMs, nowMs);
   let activeSprintPct = 0;
@@ -65,7 +65,7 @@ export const MissionCountdown: React.FC = () => {
       activeSprintPct = 100;
     }
   } else if (breakdown.isComplete) {
-    headerLabel = 'MISSION DAY // JANUARY 07';
+    headerLabel = 'MISSION DAY // FEBRUARY 06';
     statusBadge = 'DEPLOYMENT DAY';
   }
 
